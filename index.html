@@ -9,65 +9,100 @@
   <link rel="icon" href="assets/logo.jpeg"/>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css"/>
 </head>
 <body>
-  <div class="announcement">✨ إشراقتك وجمالك يبدأ من VELOR <span>—</span> اطلب مستحضرات التجميل والعناية الفاخرة الآن</div>
-  <header class="topbar">
+  <!-- شريط التنقل العلوي المطابق للتصميم -->
+  <header class="topbar velor-topbar">
     <a class="brand" href="#home">
-      <img src="assets/logo.jpeg" alt="VELOR logo">
-      <span><b>VELOR</b><small>COSMETICS</small></span>
+      <svg class="velor-v-icon" viewBox="0 0 60 50" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M4 5L30 46L56 5H43L30 27L17 5H4Z" fill="url(#navGoldGrad)"/>
+        <path d="M22 5L30 18L38 5H22Z" fill="url(#navGoldGrad)"/>
+        <defs>
+          <linearGradient id="navGoldGrad" x1="4" y1="5" x2="56" y2="46" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#ebd096"/>
+            <stop offset="1" stop-color="#b98b3f"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <span><b>VELOR</b></span>
     </a>
-    <nav>
-      <a href="#home">الرئيسية</a>
-      <a href="#menu">المنتجات</a>
-      <a href="#market">المجموعات</a>
-      <a href="#offers">العروض</a>
+
+    <nav class="velor-nav">
+      <a href="#home" class="active">Home</a>
+      <a href="#menu">Shop</a>
+      <a href="#market">About</a>
+      <a href="#menu">For Men</a>
+      <a href="#offers">Blog</a>
+      <a href="#footer">Contact</a>
     </nav>
-    <div class="top-actions">
-      <button class="icon-btn" id="cartOpen" aria-label="السلة">🛍️ <i id="cartCount">0</i></button>
-      <a class="admin-link" href="#admin">Admin ↗</a>
-      <button class="menu-toggle" id="menuToggle">☰</button>
+
+    <div class="top-actions velor-actions">
+      <div class="velor-search-box">
+        <input type="text" id="productSearchInput" placeholder="Search products..." aria-label="Search products">
+        <button type="button" id="productSearchBtn" aria-label="Search">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+      </div>
+
+      <a class="nav-icon-link" href="#admin" aria-label="Account & Admin" title="Account / Admin">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </a>
+
+      <button class="nav-icon-btn" id="wishlistOpen" type="button" aria-label="Wishlist" title="Wishlist">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+        <i id="wishlistCount">0</i>
+      </button>
+
+      <button class="nav-icon-btn" id="cartOpen" type="button" aria-label="السلة" title="Cart">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+        <i id="cartCount">0</i>
+      </button>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Menu">☰</button>
     </div>
   </header>
 
   <main id="storeView">
-    <section class="hero" id="home">
-      <div class="hero-copy">
-        <p class="eyebrow">LUXURY COSMETICS &amp; SKINCARE</p>
-        <h1>اكتشف سر الجمال<br><em>مع VELOR</em></h1>
-        <p class="hero-desc">مستحضرات تجميل وعناية بالبشرة والشعر وعطور فاخرة بتركيبات آمنة وفعّالة.<br>كل ما تحتاجه لروتين جمالك اليومي في مكان واحد.</p>
-        <div class="hero-buttons">
-          <a class="btn gold" href="#menu">تصفح المنتجات <span>←</span></a>
-          <a class="btn ghost" href="#market">تسوق المجموعات</a>
+    <!-- قسم الصفحة الأولى (Hero Section) المطابق للتصميم -->
+    <section class="hero velor-hero" id="home">
+      <div class="hero-copy velor-hero-center">
+        <svg class="hero-v-emblem" viewBox="0 0 80 65" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M5 5L40 60L75 5H58L40 35L22 5H5Z" fill="url(#heroGoldGrad)"/>
+          <path d="M29 5L40 23L51 5H29Z" fill="url(#heroGoldGrad)"/>
+          <defs>
+            <linearGradient id="heroGoldGrad" x1="5" y1="5" x2="75" y2="60" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#edd299"/>
+              <stop offset="1" stop-color="#b6873b"/>
+            </linearGradient>
+          </defs>
+        </svg>
+
+        <h1 class="velor-hero-title">VELOR</h1>
+
+        <div class="velor-subtitle-row">
+          <span class="velor-gold-line"></span>
+          <p class="eyebrow velor-eyebrow">MEN'S GROOMING</p>
+          <span class="velor-gold-line"></span>
         </div>
-        <div class="hero-note"><span class="live-dot"></span> Dermatologically tested • Premium Beauty Formulas</div>
+
+        <p class="hero-desc velor-tagline">LOOK SHARPER. FEEL STRONGER.</p>
+
+        <div class="hero-buttons velor-hero-btns">
+          <a class="btn gold velor-shop-btn" href="#menu">SHOP NOW <span>→</span></a>
+        </div>
       </div>
 
-      <div class="hero-art">
-        <div class="orbit orbit-one"></div>
-        <div class="orbit orbit-two"></div>
-        <div class="cosmetic-scene">
-          <div class="drop drop-a">✦</div>
-          <div class="drop drop-b">✦</div>
-          <div class="bottle-cap"></div>
-          <div class="bottle-neck"></div>
-          <div class="serum-bottle">
-            <div class="bottle-label">VELOR<br><b>ELIXIR</b><small>SERUM</small></div>
-            <div class="bottle-shine"></div>
-          </div>
-          <div class="ring-glow ring-a"></div>
-          <div class="ring-glow ring-b"></div>
-        </div>
-        <div class="floating-tag">SIGNATURE<br><b>SKIN &amp; GLOW</b></div>
-        <div class="hero-stamp">PURE<br>BEAUTY<br>ONLY</div>
+      <!-- الحاوية التي يديرها السلايدر في app.js -->
+      <div class="hero-art velor-hero-art">
+        <img class="hero-slide-image" src="assets/hero-banner.jpg" alt="VELOR Men's Grooming">
       </div>
 
-      <div class="hero-bottom">
-        <span>01 / 03</span>
-        <div class="hero-lines"><i></i><i></i><i></i></div>
-        <span>SCROLL TO EXPLORE ↓</span>
+      <div class="hero-bottom velor-hero-bottom">
+        <span class="hero-counter-hidden">02 / 03</span>
+        <div class="hero-lines velor-hero-dots"><i></i><i class="active"></i><i></i></div>
+        <span class="hero-scroll-hidden">SCROLL TO EXPLORE ↓</span>
       </div>
     </section>
 
@@ -201,7 +236,7 @@
     </div>
   </section>
 
-  <footer>
+  <footer id="footer">
     <a class="brand" href="#home">
       <img src="assets/logo.jpeg" alt="VELOR">
       <span><b>VELOR</b><small>COSMETICS</small></span>

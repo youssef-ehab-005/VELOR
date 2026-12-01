@@ -269,3 +269,424 @@ td{color:#eef3f9}
 .order-card select{min-width:105px}
 @media(max-width:900px){.order-card{grid-template-columns:1fr 1fr}.order-items{grid-column:1/-1}}
 @media(max-width:560px){.order-card{grid-template-columns:1fr}.order-items{grid-column:auto}}
+
+
+/* ==========================================================================
+   VELOR MEN'S GROOMING HERO & HEADER OVERRIDES (MATCHING REFERENCE DESIGN)
+   ========================================================================== */
+.velor-topbar {
+  direction: ltr;
+  height: 78px;
+  padding: 0 4.5%;
+  background: linear-gradient(180deg, rgba(5, 11, 22, 0.94) 0%, rgba(7, 16, 32, 0.86) 100%);
+  border-bottom: 1px solid rgba(216, 168, 86, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.velor-topbar .brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  flex-shrink: 0;
+}
+
+.velor-v-icon {
+  width: 34px;
+  height: 28px;
+  display: block;
+}
+
+.velor-topbar .brand b {
+  font-family: 'Montserrat', 'DM Sans', sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: 3.5px;
+  color: #ffffff;
+}
+
+.velor-nav {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.velor-nav a {
+  font-family: 'Montserrat', 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: #c9d3e2;
+  padding: 6px 2px;
+  position: relative;
+  transition: color 0.25s ease;
+}
+
+.velor-nav a:hover,
+.velor-nav a.active {
+  color: #ffffff;
+}
+
+.velor-nav a.active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  background: linear-gradient(90deg, #d8a856, #f3d393);
+  border-radius: 2px;
+}
+
+.velor-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.velor-search-box {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  padding: 6px 14px;
+  width: 220px;
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.velor-search-box:focus-within {
+  border-color: #d8a856;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.velor-search-box input {
+  background: transparent;
+  border: 0;
+  outline: none;
+  color: #ffffff;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12px;
+  width: 100%;
+}
+
+.velor-search-box input::placeholder {
+  color: #8b98ac;
+}
+
+.velor-search-box button {
+  background: transparent;
+  border: 0;
+  color: #cfd8e6;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  padding: 0 0 0 6px;
+}
+
+.nav-icon-link,
+.nav-icon-btn {
+  position: relative;
+  background: transparent;
+  border: 0;
+  color: #eef3f9;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.nav-icon-link:hover,
+.nav-icon-btn:hover {
+  color: #f3d393;
+  transform: translateY(-1px);
+}
+
+.nav-icon-btn i {
+  position: absolute;
+  top: -5px;
+  right: -7px;
+  font-style: normal;
+  background: linear-gradient(135deg, #d8a856, #f3d393);
+  color: #050d1a;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 9px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+/* HERO SECTION */
+.velor-hero {
+  direction: ltr;
+  position: relative;
+  min-height: 540px;
+  height: calc(100vh - 78px);
+  max-height: 680px;
+  padding: 40px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: radial-gradient(circle at 50% 45%, #13233f 0%, #071020 62%, #040914 100%);
+  overflow: hidden;
+}
+
+.velor-hero::before {
+  display: none;
+}
+
+.velor-hero-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.velor-hero-art .hero-slide-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: none;
+  animation: none;
+}
+
+/* Subtle dark radial vignette behind center text so typography stays crisp */
+.velor-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: radial-gradient(ellipse 36% 65% at 47% 50%, rgba(7, 15, 29, 0.86) 0%, rgba(7, 15, 29, 0.45) 68%, rgba(7, 15, 29, 0.05) 100%);
+  pointer-events: none;
+}
+
+.velor-hero-center {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  max-width: 560px;
+  margin: 0 auto;
+  transform: translateX(-3%);
+}
+
+.hero-v-emblem {
+  width: 76px;
+  height: auto;
+  margin-bottom: 10px;
+  filter: drop-shadow(0 6px 18px rgba(216, 168, 86, 0.25));
+}
+
+.velor-hero-title {
+  font-family: 'Montserrat', 'DM Sans', sans-serif;
+  font-size: clamp(44px, 5.2vw, 66px);
+  font-weight: 700;
+  letter-spacing: 9px;
+  line-height: 1.05;
+  margin: 0 0 12px;
+  color: #ffffff;
+  text-transform: uppercase;
+  padding-left: 9px;
+}
+
+.velor-subtitle-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.velor-gold-line {
+  width: 54px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #d8a856, transparent);
+  opacity: 0.9;
+}
+
+.velor-eyebrow {
+  font-family: 'Montserrat', 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 4.5px;
+  color: #dfb66c;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.velor-tagline {
+  font-family: 'Montserrat', 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 3.5px;
+  color: #d7dfec;
+  margin: 0 0 30px;
+  text-transform: uppercase;
+  line-height: 1.6;
+}
+
+.velor-hero-btns {
+  margin-top: 0;
+  justify-content: center;
+}
+
+.velor-shop-btn {
+  font-family: 'Montserrat', 'DM Sans', sans-serif;
+  background: rgba(10, 19, 36, 0.65);
+  color: #e8c47c;
+  border: 1.5px solid #d8a856;
+  border-radius: 999px;
+  padding: 12px 30px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2.2px;
+  gap: 10px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+}
+
+.velor-shop-btn:hover {
+  background: linear-gradient(115deg, #c59442, #f3d393);
+  color: #050d1a;
+  box-shadow: 0 0 24px rgba(216, 168, 86, 0.45);
+}
+
+/* Slider Arrows matching screenshot */
+.velor-hero .hero-arrow {
+  z-index: 6;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  background: rgba(8, 16, 30, 0.65);
+  color: #ffffff;
+  font-size: 20px;
+  backdrop-filter: blur(4px);
+}
+
+.velor-hero .hero-arrow:hover {
+  background: #d8a856;
+  border-color: #d8a856;
+  color: #050d1a;
+  transform: translateY(-50%) scale(1.06);
+}
+
+.velor-hero .hero-prev {
+  left: 16px;
+  right: auto;
+}
+
+.velor-hero .hero-next {
+  right: 16px;
+  left: auto;
+}
+
+/* Bottom center circular pagination dots matching screenshot */
+.velor-hero-bottom {
+  position: absolute;
+  z-index: 6;
+  bottom: 18px;
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-counter-hidden,
+.hero-scroll-hidden {
+  display: none;
+}
+
+.velor-hero-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.velor-hero-dots .hero-dot,
+.velor-hero-dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1px solid #d8a856;
+  background: transparent;
+  padding: 0;
+}
+
+.velor-hero-dots .hero-dot.active,
+.velor-hero-dots i.active {
+  width: 8px;
+  height: 8px;
+  background: #f3d393;
+  border-color: #f3d393;
+}
+
+@media (max-width: 1024px) {
+  .velor-nav {
+    display: none;
+  }
+  .velor-nav.show {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 78px;
+    left: 0;
+    right: 0;
+    background: #061021;
+    padding: 18px;
+    border-bottom: 1px solid rgba(216, 168, 86, 0.25);
+    z-index: 30;
+  }
+  .velor-topbar .menu-toggle {
+    display: inline-grid;
+    place-items: center;
+  }
+  .velor-hero-center {
+    transform: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .velor-search-box {
+    display: none;
+  }
+  .velor-hero {
+    min-height: 440px;
+    height: auto;
+    padding: 60px 12%;
+  }
+  .velor-hero-title {
+    font-size: 38px;
+    letter-spacing: 6px;
+  }
+  .velor-eyebrow {
+    font-size: 11px;
+    letter-spacing: 3px;
+  }
+  .velor-gold-line {
+    width: 32px;
+  }
+  .velor-tagline {
+    font-size: 11px;
+    letter-spacing: 2px;
+  }
+}

@@ -44,9 +44,9 @@ let heroTimer=null;
 let heroTouchStartX=0;
 let heroSlidesInitialized=false;
 const defaultHeroSlides=[
-  {title:'اكتشف سر الجمال مع VELOR',eyebrow:'LUXURY COSMETICS & SKINCARE',description:'مستحضرات تجميل وعناية بالبشرة والشعر وعطور فاخرة بتركيبات آمنة وفعّالة لروتين جمالك اليومي.',buttonText:'تصفح المنتجات',buttonLink:'#menu',badgeText:'SIGNATURE SKIN & GLOW',order:1,active:true},
-  {title:'إشراقة صحية تدوم طوال اليوم',eyebrow:'PURE RADIANCE, DAILY CARE',description:'سيرومات مرطبة ومستحضرات عناية متخصصة تمنح بشرتك النعومة والنضارة التي تستحقها.',buttonText:'شوف المنتجات',buttonLink:'#menu',badgeText:'DAILY BEAUTY CARE',order:2,active:true},
-  {title:'مجموعات العناية في مكان واحد',eyebrow:'COMPLETE BEAUTY SETS',description:'اختار من بوكسات الهدايا ومجموعات العناية المتكاملة واطلبها بسهولة مع منتجاتك المفضلة.',buttonText:'تسوق المجموعات',buttonLink:'#market',badgeText:'VELOR BEAUTY STORE',order:3,active:true}
+  {title:'VELOR',eyebrow:"MEN'S GROOMING",description:'LOOK SHARPER. FEEL STRONGER.',buttonText:'SHOP NOW',buttonLink:'#menu',imageUrl:'assets/hero-banner.jpg',badgeText:'VELOR GROOMING',order:1,active:true},
+  {title:'VELOR',eyebrow:'SIGNATURE SKIN & BEARD',description:'PREMIUM FORMULAS CRAFTED FOR MODERN MEN.',buttonText:'EXPLORE SHOP',buttonLink:'#menu',imageUrl:'assets/hero-banner.jpg',badgeText:'DAILY GROOMING',order:2,active:true},
+  {title:'VELOR',eyebrow:'COMPLETE GROOMING SETS',description:'ELEVATE YOUR DAILY ROUTINE WITH VELOR.',buttonText:'SHOP SETS',buttonLink:'#market',imageUrl:'assets/hero-banner.jpg',badgeText:'GIFT BOXES',order:3,active:true}
 ];
 let whatsappNumber=localStorage.getItem('velorWhatsapp')||defaultWhatsAppNumber;
 
@@ -1527,3 +1527,37 @@ $('#savePdfProducts').onclick=async()=>{
     btn.textContent='حفظ المنتجات في الموقع';
   }
 };
+
+
+// Live search bar in header
+const searchInputEl = document.getElementById('productSearchInput');
+const searchBtnEl = document.getElementById('productSearchBtn');
+function handleHeaderSearch() {
+  const q = (searchInputEl?.value || '').trim().toLowerCase();
+  const grid = document.getElementById('menuProducts');
+  if (!grid) return;
+  const filtered = products.filter(p =>
+    p.category !== 'market' &&
+    (!q || (p.name || '').toLowerCase().includes(q) || (p.description || '').toLowerCase().includes(q))
+  );
+  grid.innerHTML = filtered.map(productCard).join('') || '<p class="muted">لا توجد منتجات مطابقة لبحثك.</p>';
+  document.querySelectorAll('[data-add]').forEach(b =>
+    b.addEventListener('click', () => addToCart(b.dataset.add))
+  );
+}
+if (searchInputEl) {
+  searchInputEl.addEventListener('input', handleHeaderSearch);
+  searchInputEl.addEventListener('keydown', e => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      handleHeaderSearch();
+      document.getElementById('menu')?.scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+}
+if (searchBtnEl) {
+  searchBtnEl.addEventListener('click', () => {
+    handleHeaderSearch();
+    document.getElementById('menu')?.scrollIntoView({ behavior: 'smooth' });
+  });
+}
