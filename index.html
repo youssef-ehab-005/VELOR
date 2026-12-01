@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <meta name="theme-color" content="#041328"/>
+  <meta name="description" content="VELOR Cosmetics — مستحضرات تجميل وعناية بالبشرة والشعر والعطور الفاخرة بتركيبات مدروسة."/>
+  <title>VELOR | Cosmetics &amp; Beauty</title>
+  <link rel="icon" href="assets/logo.jpeg"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <div class="announcement">✨ إشراقتك وجمالك يبدأ من VELOR <span>—</span> اطلب مستحضرات التجميل والعناية الفاخرة الآن</div>
+  <header class="topbar">
+    <a class="brand" href="#home">
+      <img src="assets/logo.jpeg" alt="VELOR logo">
+      <span><b>VELOR</b><small>COSMETICS</small></span>
+    </a>
+    <nav>
+      <a href="#home">الرئيسية</a>
+      <a href="#menu">المنتجات</a>
+      <a href="#market">المجموعات</a>
+      <a href="#offers">العروض</a>
+    </nav>
+    <div class="top-actions">
+      <button class="icon-btn" id="cartOpen" aria-label="السلة">🛍️ <i id="cartCount">0</i></button>
+      <a class="admin-link" href="#admin">Admin ↗</a>
+      <button class="menu-toggle" id="menuToggle">☰</button>
+    </div>
+  </header>
+
+  <main id="storeView">
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow">LUXURY COSMETICS &amp; SKINCARE</p>
+        <h1>اكتشف سر الجمال<br><em>مع VELOR</em></h1>
+        <p class="hero-desc">مستحضرات تجميل وعناية بالبشرة والشعر وعطور فاخرة بتركيبات آمنة وفعّالة.<br>كل ما تحتاجه لروتين جمالك اليومي في مكان واحد.</p>
+        <div class="hero-buttons">
+          <a class="btn gold" href="#menu">تصفح المنتجات <span>←</span></a>
+          <a class="btn ghost" href="#market">تسوق المجموعات</a>
+        </div>
+        <div class="hero-note"><span class="live-dot"></span> Dermatologically tested • Premium Beauty Formulas</div>
+      </div>
+
+      <div class="hero-art">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="cosmetic-scene">
+          <div class="drop drop-a">✦</div>
+          <div class="drop drop-b">✦</div>
+          <div class="bottle-cap"></div>
+          <div class="bottle-neck"></div>
+          <div class="serum-bottle">
+            <div class="bottle-label">VELOR<br><b>ELIXIR</b><small>SERUM</small></div>
+            <div class="bottle-shine"></div>
+          </div>
+          <div class="ring-glow ring-a"></div>
+          <div class="ring-glow ring-b"></div>
+        </div>
+        <div class="floating-tag">SIGNATURE<br><b>SKIN &amp; GLOW</b></div>
+        <div class="hero-stamp">PURE<br>BEAUTY<br>ONLY</div>
+      </div>
+
+      <div class="hero-bottom">
+        <span>01 / 03</span>
+        <div class="hero-lines"><i></i><i></i><i></i></div>
+        <span>SCROLL TO EXPLORE ↓</span>
+      </div>
+    </section>
+
+    <section class="category-strip" id="categoryStrip"></section>
+
+    <section class="section" id="menu">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">CRAFTED FOR YOUR RADIANCE</p>
+          <h2>اختار <em>روتين جمالك</em></h2>
+        </div>
+        <a href="#market" class="text-link">شوف كل المجموعات ↗</a>
+      </div>
+      <div class="filters" id="filters"></div>
+      <div class="product-grid" id="menuProducts"></div>
+    </section>
+
+    <section class="market-banner" id="market">
+      <div>
+        <p class="eyebrow">COMPLETE BEAUTY SETS</p>
+        <h2>مجموعات العناية المتكاملة<br><em>في مكان واحد</em></h2>
+        <p>اختار من بوكسات الهدايا ومجموعات العناية المتكاملة واطلبها بسهولة.</p>
+        <a class="btn gold" href="#marketProducts">تسوق المجموعات ←</a>
+      </div>
+      <div class="market-visual"><span>✨</span><b>VELOR<br>BEAUTY<br>COLLECTIONS</b></div>
+    </section>
+
+    <section class="section" id="marketProducts">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">CURATED SETS &amp; BOXES</p>
+          <h2>مجموعات <em>VELOR</em></h2>
+        </div>
+      </div>
+      <div class="product-grid" id="marketProductsGrid"></div>
+    </section>
+
+    <section class="offer" id="offers">
+      <div class="offer-icon">✦</div>
+      <div>
+        <p class="eyebrow">EXCLUSIVE BEAUTY DROPS</p>
+        <h2>دلل بشرتك <em>بأفضل التركيبات</em></h2>
+        <p>تابع أحدث الإصدارات والخصومات الحصرية على مستحضرات التجميل والعناية.</p>
+      </div>
+      <a class="btn ghost" href="#menu">اطلب الآن ↗</a>
+    </section>
+  </main>
+
+  <section id="adminView" class="admin-view hidden">
+    <div class="admin-login" id="adminLogin">
+      <img src="assets/logo.jpeg" alt="VELOR Admin">
+      <p class="eyebrow">CONTROL CENTER</p>
+      <h1>Admin <em>Login</em></h1>
+      <p>سجّل الدخول لإدارة المنتجات والأقسام والطلبات.</p>
+      <form id="loginForm">
+        <label>البريد الإلكتروني<input type="email" id="adminEmail" required placeholder="admin@velor.com"></label>
+        <label>كلمة المرور<input type="password" id="adminPassword" required placeholder="••••••••"></label>
+        <button class="btn gold full">تسجيل الدخول</button>
+        <p class="form-error" id="loginError"></p>
+      </form>
+      <a href="#home" class="text-link">← العودة للمتجر</a>
+    </div>
+
+    <div class="dashboard hidden" id="dashboard">
+      <aside class="admin-side">
+        <img src="assets/logo.jpeg" alt="VELOR">
+        <b>VELOR</b>
+        <small>COSMETICS ADMIN</small>
+        <button class="side-tab active" data-tab="overview">▦ نظرة عامة</button>
+        <button class="side-tab" data-tab="products">💄 المنتجات</button>
+        <button class="side-tab" data-tab="orders">🧾 الطلبات</button>
+        <button class="side-tab" data-tab="settings">⚙ الإعدادات</button>
+        <button id="logoutBtn" class="logout">تسجيل الخروج ↗</button>
+      </aside>
+
+      <div class="admin-main">
+        <div class="admin-heading">
+          <div>
+            <p class="eyebrow">WELCOME BACK</p>
+            <h1>لوحة <em>التحكم</em></h1>
+          </div>
+          <a href="#home" class="text-link">عرض المتجر ↗</a>
+        </div>
+
+        <div id="tab-overview" class="admin-tab">
+          <div class="stats">
+            <div><small>إجمالي الطلبات</small><strong id="statOrders">0</strong></div>
+            <div><small>إجمالي المبيعات</small><strong id="statSales">0 EGP</strong></div>
+            <div><small>عدد المنتجات</small><strong id="statProducts">0</strong></div>
+          </div>
+          <div class="admin-panel">
+            <h3>أحدث الطلبات</h3>
+            <div id="recentOrders"></div>
+          </div>
+        </div>
+
+        <div id="tab-products" class="admin-tab hidden">
+          <div class="panel-title">
+            <h3>إدارة المنتجات</h3>
+            <div class="product-tools">
+              <button class="btn outline" id="importPdfBtn">⇧ استيراد من PDF</button>
+              <button class="btn gold" id="addProductBtn">+ إضافة منتج</button>
+            </div>
+          </div>
+          <div class="admin-panel">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>المنتج</th><th>القسم</th><th>السعر</th><th>الحالة</th><th>إجراءات</th></tr>
+                </thead>
+                <tbody id="adminProducts"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="tab-orders" class="admin-tab hidden">
+          <h3>كل الطلبات</h3>
+          <div class="admin-panel" id="allOrders"></div>
+        </div>
+
+        <div id="tab-settings" class="admin-tab hidden">
+          <h3>إعدادات المتجر</h3>
+          <div class="admin-panel settings-panel">
+            <label>رقم واتساب لاستقبال الطلبات<input id="whatsappSetting" placeholder="201xxxxxxxxx"></label>
+            <button class="btn gold" id="saveSettings">حفظ الإعدادات</button>
+            <p class="muted">اكتب الرقم بكود الدولة بدون + أو مسافات، مثال مصر: 2010xxxxxxx</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <a class="brand" href="#home">
+      <img src="assets/logo.jpeg" alt="VELOR">
+      <span><b>VELOR</b><small>COSMETICS</small></span>
+    </a>
+    <p>جمالك وعنايتك ببشرتك وشعرك… كلها في مكان واحد مع VELOR Cosmetics.</p>
+    <small>© 2026 VELOR Cosmetics. All rights reserved.</small>
+  </footer>
+
+  <div class="cart-backdrop" id="cartBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-head">
+      <h2>حقيبة <em>التسوق</em></h2>
+      <button id="cartClose">✕</button>
+    </div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-foot">
+      <div class="total-line"><span>الإجمالي</span><b id="cartTotal">0 EGP</b></div>
+      <form id="checkoutForm">
+        <input id="customerName" placeholder="الاسم بالكامل" required>
+        <input id="customerPhone" placeholder="رقم الموبايل" required>
+        <input id="customerAddress" placeholder="عنوان التوصيل بالتفصيل" required>
+        <textarea id="orderNotes" placeholder="ملاحظات على الطلب (اختياري)"></textarea>
+        <button class="btn gold full" type="submit">تأكيد الطلب عبر واتساب ↗</button>
+      </form>
+      <p class="muted">سيتم تسجيل الطلب ثم فتح واتساب لإرسال تفاصيله مباشرة.</p>
+    </div>
+  </aside>
+
+  <div class="modal hidden" id="productModal">
+    <div class="modal-card">
+      <button class="modal-close" id="modalClose">✕</button>
+      <h2 id="modalTitle">إضافة منتج</h2>
+      <form id="productForm">
+        <input type="hidden" id="productId">
+        <label>اسم المنتج<input id="productName" required placeholder="مثال: سيروم فيتامين سي للوجه"></label>
+        <label>السعر بالجنيه<input id="productPrice" type="number" min="0" required></label>
+        <label>القسم
+          <select id="productCategory">
+            <option value="skincare">العناية بالبشرة</option>
+            <option value="makeup">المكياج</option>
+            <option value="haircare">العناية بالشعر</option>
+            <option value="fragrance">العطور</option>
+            <option value="market">المجموعات والبوكسات</option>
+          </select>
+        </label>
+        <label>رمز / Emoji<input id="productEmoji" placeholder="✨"></label>
+        <label>رابط صورة المنتج (اختياري)<input id="productImage" type="url" placeholder="https://..."></label>
+        <label>وصف قصير<input id="productDescription" placeholder="تركيبة مغذية لترطيب وإشراقة البشرة..."></label>
+        <button class="btn gold full">حفظ المنتج</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="pdfImportModal">
+    <div class="modal-card pdf-import-card">
+      <button class="modal-close" id="pdfImportClose">✕</button>
+      <h2>استيراد المنتجات من PDF</h2>
+      <p class="muted">ارفع قائمة الأسعار. راجع الأسماء والأسعار والأقسام قبل الحفظ في المتجر.</p>
+      <label class="pdf-picker">اختيار ملف PDF<input type="file" id="pdfFile" accept="application/pdf"></label>
+      <p id="pdfImportStatus" class="muted">لم يتم اختيار ملف بعد.</p>
+      <div class="table-wrap" id="pdfPreviewWrap" hidden>
+        <table>
+          <thead><tr><th>اسم المنتج</th><th>السعر</th><th>القسم</th><th></th></tr></thead>
+          <tbody id="pdfPreviewRows"></tbody>
+        </table>
+      </div>
+      <div class="pdf-actions">
+        <button class="btn gold" id="savePdfProducts" disabled>حفظ المنتجات في المتجر</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
